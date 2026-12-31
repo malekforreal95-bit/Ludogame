@@ -1,0 +1,428 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    overscroll-behavior-x: none;
+    overscroll-behavior-y: none;
+    touch-action: manipulation;
+    font-family: var(--font-body);
+    background-color: #140826;
+    color: #fff7e6;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-text-size-adjust: 100%;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Deep royal purple geometric lattice matching the Ludo Star reference identity */
+.royal-backdrop {
+  background-color: #16092b;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(114, 52, 196, 0.34) 0%, rgba(28, 10, 56, 0.88) 62%, #0e051d 100%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(245, 185, 66, 0.035) 0px,
+      rgba(245, 185, 66, 0.035) 2px,
+      transparent 2px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(245, 185, 66, 0.035) 0px,
+      rgba(245, 185, 66, 0.035) 2px,
+      transparent 2px,
+      transparent 28px
+    );
+}
+
+/* Royal purple & gold modal container */
+.royal-modal {
+  background: linear-gradient(180deg, #2b1450 0%, #190a34 55%, #140729 100%);
+  border: 2px solid #f5b942;
+  box-shadow:
+    0 0 0 1px rgba(255, 228, 138, 0.45) inset,
+    0 0 28px rgba(245, 185, 66, 0.28),
+    0 24px 60px rgba(0, 0, 0, 0.72);
+}
+
+/* Glossy emerald primary CTA */
+.btn-royal-green {
+  background: linear-gradient(180deg, #34d957 0%, #16a34a 58%, #0f7634 100%);
+  border: 1.5px solid #86efac;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 6px 18px rgba(22, 163, 74, 0.42),
+    0 3px 0 #0b5124;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.btn-royal-green:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.btn-royal-green:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+/* Active gold selection tab/card */
+.btn-royal-gold {
+  background: linear-gradient(180deg, #ffe066 0%, #f5b024 60%, #d4820b 100%);
+  border: 1.5px solid #fff2b2;
+  color: #1f1100;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.65) inset,
+    0 0 18px rgba(245, 185, 66, 0.45),
+    0 3px 0 #8a4f00;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.btn-royal-gold:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.btn-royal-gold:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+/* Dark purple unselected option button */
+.btn-royal-option {
+  background: linear-gradient(180deg, #321d59 0%, #21123f 100%);
+  border: 1.5px solid rgba(167, 139, 250, 0.32);
+  color: #e9dfff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms ease, background 140ms ease;
+}
+
+.btn-royal-option:hover:not(:disabled) {
+  border-color: rgba(245, 185, 66, 0.65);
+  background: linear-gradient(180deg, #3d246c 0%, #29164d 100%);
+}
+
+.btn-royal-option-active {
+  background: linear-gradient(180deg, #4b2434 0%, #2c1632 100%);
+  border: 2px solid #f5b942;
+  color: #ffe89e;
+  box-shadow:
+    0 0 16px rgba(245, 185, 66, 0.4),
+    0 0 0 1px rgba(255, 241, 184, 0.4) inset;
+}
+
+/* Glossy purple Invite button */
+.btn-royal-purple {
+  background: linear-gradient(180deg, #9b4dff 0%, #6d28d9 62%, #4c1d95 100%);
+  border: 1.5px solid #d8b4fe;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 4px 12px rgba(109, 40, 217, 0.45),
+    0 3px 0 #34106b;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.btn-royal-purple:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+/* Golden framed 2D Ludo Board */
+.ludo-board-frame {
+  background: linear-gradient(145deg, #ffe58f 0%, #d99116 28%, #f8c84e 52%, #b56c08 82%, #ffe07d 100%);
+  box-shadow:
+    0 0 0 1.5px rgba(255, 248, 214, 0.8) inset,
+    0 12px 42px rgba(0, 0, 0, 0.65),
+    0 0 36px rgba(245, 185, 66, 0.22);
+}
+
+/* Subtle soft radial base glow behind legal movable tokens */
+@keyframes legal-glow-pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0.62;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.07);
+    opacity: 0.92;
+  }
+}
+
+.token-legal-glow {
+  animation: legal-glow-pulse 1.2s ease-in-out infinite;
+}
+
+/* Stronger white-and-gold pulsing halo for the explicitly selected token */
+@keyframes selected-glow-pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(0.97);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 1;
+  }
+}
+
+.token-selected-glow {
+  animation: selected-glow-pulse 0.92s ease-in-out infinite;
+}
+
+/* Professional Ludo Star style yellow dice bubble */
+.ludo-dice-bubble {
+  background: linear-gradient(180deg, #ffe76e 0%, #facc15 55%, #e6a800 100%);
+  border: 2px solid #fff8c4;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.72) inset,
+    0 -1.5px 0 rgba(161, 98, 7, 0.45) inset,
+    0 8px 22px rgba(0, 0, 0, 0.52),
+    0 0 16px rgba(250, 204, 21, 0.28);
+}
+
+.ludo-dice-bubble-tail-down {
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 9px solid #f5b700;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.36));
+}
+
+.ludo-dice-tile {
+  background: linear-gradient(180deg, #cfb023 0%, #b59012 65%, #9d7a0c 100%);
+  border: 2px solid #fef3a3;
+  box-shadow:
+    0 2px 0 rgba(120, 74, 0, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.32) inset;
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease,
+    width 180ms ease,
+    margin 180ms ease,
+    filter 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.ludo-dice-tile-ready:hover:not(:disabled) {
+  background: linear-gradient(180deg, #e5c334 0%, #c8a015 65%, #aa840c 100%);
+  box-shadow:
+    0 0 10px rgba(255, 245, 175, 0.62),
+    0 2px 0 rgba(120, 74, 0, 0.72),
+    0 1px 0 rgba(255, 255, 255, 0.48) inset;
+}
+
+.ludo-dice-tile-selected {
+  background: linear-gradient(180deg, #fff199 0%, #f5b914 60%, #d48806 100%);
+  border: 2px solid #ffffff;
+  box-shadow:
+    0 0 0 2px rgba(255, 248, 200, 0.85),
+    0 0 14px rgba(255, 232, 110, 0.9),
+    0 2px 0 rgba(120, 68, 0, 0.75),
+    0 1px 0 rgba(255, 255, 255, 0.72) inset;
+}
+
+.ludo-dice-number-3d {
+  color: #ffffff;
+  text-shadow:
+    0 1px 0 rgba(146, 84, 0, 0.95),
+    0 2px 0 rgba(105, 58, 0, 0.92),
+    0 3px 5px rgba(0, 0, 0, 0.36);
+}
+
+@keyframes dice-bubble-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.animate-dice-bubble-pop {
+  animation: dice-bubble-pop 190ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Mini-token dice option picker rendered directly above selected token (zero rectangular bubble) */
+@keyframes mini-token-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.65) translateY(8px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06) translateY(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.mini-token-option {
+  animation: mini-token-pop 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.62)) drop-shadow(0 0 8px rgba(254, 240, 138, 0.65));
+  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), filter 130ms ease;
+}
+
+.mini-token-option:hover {
+  transform: scale(1.12) translateY(-2px);
+  filter: drop-shadow(0 7px 12px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 14px rgba(255, 245, 175, 0.95));
+}
+
+.mini-token-option:active {
+  transform: scale(0.92);
+}
+
+.mini-token-number {
+  color: #ffffff;
+  -webkit-text-stroke: 1.5px rgba(20, 8, 32, 0.92);
+  paint-order: stroke fill;
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.95),
+    0 2px 5px rgba(0, 0, 0, 0.85),
+    0 0 6px rgba(253, 224, 71, 0.55);
+}
+
+/* Subtle gold halo hugging the floating 3D die directly (zero square box) */
+@keyframes dice-ready-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(255, 224, 102, 0.9)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(255, 238, 150, 1)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+  }
+}
+
+.dice-ready-halo {
+  animation: dice-ready-glow 1.15s ease-in-out infinite;
+}
+
+.dice-locked-halo {
+  filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.72)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+}
+
+/* Modal entrance */
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-pop {
+  animation: modal-pop 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Banner flash for THREE SIXES / CAPTURE */
+@keyframes banner-pop {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.75); }
+  18%  { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+  28%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  82%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -58%) scale(0.94); }
+}
+
+.animate-banner-pop {
+  animation: banner-pop 1650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle restrained capture impact pulse (no explosions or screen shake) */
+@keyframes capture-burst {
+  0%   { opacity: 0.85; transform: translate(-50%, -50%) scale(0.55); }
+  55%  { opacity: 0.55; transform: translate(-50%, -50%) scale(1.25); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.65); }
+}
+
+.animate-capture-burst {
+  animation: capture-burst 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Winning-token celebration: small sparkling stars spreading outward and fading around ONLY that token */
+@keyframes token-win-star {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(0px, 0px) scale(0.35) rotate(0deg);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(calc(var(--dx) * 0.35), calc(var(--dy) * 0.35)) scale(1.08) rotate(35deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(0.3) rotate(95deg);
+  }
+}
+
+.animate-token-win-star {
+  animation: token-win-star 860ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Complete GAME_OVER celebratory ambient glow & gentle star twinkle around winning goal tokens */
+@keyframes victory-star-twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translate(-50%, -50%) scale(0.72) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.16) rotate(22deg);
+  }
+}
+
+.animate-victory-star {
+  animation: victory-star-twinkle 1.6s ease-in-out infinite;
+}
+
+/* Floating emoji reaction */
+@keyframes emoji-float {
+  0%   { opacity: 0; transform: translateY(10px) scale(0.6); }
+  20%  { opacity: 1; transform: translateY(-4px) scale(1.15); }
+  80%  { opacity: 1; transform: translateY(-28px) scale(1); }
+  100% { opacity: 0; transform: translateY(-48px) scale(0.8); }
+}
+
+.animate-emoji-float {
+  animation: emoji-float 1600ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .token-legal-glow,
+  .token-selected-glow,
+  .animate-dice-bubble-pop,
+  .dice-ready-halo,
+  .animate-modal-pop,
+  .animate-banner-pop,
+  .animate-capture-burst,
+  .animate-token-win-star,
+  .animate-victory-star,
+  .animate-emoji-float {
+    animation: none !important;
+    transition: none !important;
+  }
+}

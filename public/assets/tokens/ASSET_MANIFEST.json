@@ -1,0 +1,376 @@
+{
+  "sourceImage": "1798694443443_8f6c12b5.png",
+  "sourceDimensions": [
+    1344,
+    756
+  ],
+  "extractedCount": 20,
+  "designs": [
+    "agaric",
+    "alarm",
+    "goldbar",
+    "scarekro",
+    "xmastrain"
+  ],
+  "colors": [
+    "red",
+    "green",
+    "yellow",
+    "blue"
+  ],
+  "missingFromPreviousSet": [
+    "clover"
+  ],
+  "canvasSize": [
+    256,
+    256
+  ],
+  "uniformScale": 1.6,
+  "recommendedSpriteAnchor": [
+    0.5,
+    0.22
+  ],
+  "note": "Exact transparent PNG sprites extracted from the user-supplied 5x4 RGBA master sheet (not 3D meshes).",
+  "assets": [
+    {
+      "design": "AGARIC",
+      "skinId": "agaric",
+      "color": "red",
+      "filename": "agaric_red.png",
+      "path": "/assets/tokens/agaric/agaric_red.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 65518,
+      "sourceBox": [
+        278,
+        25,
+        104,
+        136
+      ],
+      "discWidthPx": 98
+    },
+    {
+      "design": "AGARIC",
+      "skinId": "agaric",
+      "color": "green",
+      "filename": "agaric_green.png",
+      "path": "/assets/tokens/agaric/agaric_green.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 66449,
+      "sourceBox": [
+        505,
+        25,
+        105,
+        136
+      ],
+      "discWidthPx": 99
+    },
+    {
+      "design": "AGARIC",
+      "skinId": "agaric",
+      "color": "yellow",
+      "filename": "agaric_yellow.png",
+      "path": "/assets/tokens/agaric/agaric_yellow.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 64288,
+      "sourceBox": [
+        733,
+        25,
+        104,
+        136
+      ],
+      "discWidthPx": 98
+    },
+    {
+      "design": "AGARIC",
+      "skinId": "agaric",
+      "color": "blue",
+      "filename": "agaric_blue.png",
+      "path": "/assets/tokens/agaric/agaric_blue.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 65262,
+      "sourceBox": [
+        960,
+        25,
+        104,
+        136
+      ],
+      "discWidthPx": 98
+    },
+    {
+      "design": "ALARM",
+      "skinId": "alarm",
+      "color": "red",
+      "filename": "alarm_red.png",
+      "path": "/assets/tokens/alarm/alarm_red.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 64965,
+      "sourceBox": [
+        278,
+        170,
+        104,
+        136
+      ],
+      "discWidthPx": 98
+    },
+    {
+      "design": "ALARM",
+      "skinId": "alarm",
+      "color": "green",
+      "filename": "alarm_green.png",
+      "path": "/assets/tokens/alarm/alarm_green.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 66753,
+      "sourceBox": [
+        506,
+        170,
+        104,
+        136
+      ],
+      "discWidthPx": 99
+    },
+    {
+      "design": "ALARM",
+      "skinId": "alarm",
+      "color": "yellow",
+      "filename": "alarm_yellow.png",
+      "path": "/assets/tokens/alarm/alarm_yellow.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 64219,
+      "sourceBox": [
+        733,
+        170,
+        104,
+        136
+      ],
+      "discWidthPx": 98
+    },
+    {
+      "design": "ALARM",
+      "skinId": "alarm",
+      "color": "blue",
+      "filename": "alarm_blue.png",
+      "path": "/assets/tokens/alarm/alarm_blue.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 64757,
+      "sourceBox": [
+        960,
+        170,
+        104,
+        136
+      ],
+      "discWidthPx": 98
+    },
+    {
+      "design": "GOLDBAR",
+      "skinId": "goldbar",
+      "color": "red",
+      "filename": "goldbar_red.png",
+      "path": "/assets/tokens/goldbar/goldbar_red.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 62747,
+      "sourceBox": [
+        278,
+        317,
+        105,
+        131
+      ],
+      "discWidthPx": 99
+    },
+    {
+      "design": "GOLDBAR",
+      "skinId": "goldbar",
+      "color": "green",
+      "filename": "goldbar_green.png",
+      "path": "/assets/tokens/goldbar/goldbar_green.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 63754,
+      "sourceBox": [
+        505,
+        317,
+        106,
+        131
+      ],
+      "discWidthPx": 99
+    },
+    {
+      "design": "GOLDBAR",
+      "skinId": "goldbar",
+      "color": "yellow",
+      "filename": "goldbar_yellow.png",
+      "path": "/assets/tokens/goldbar/goldbar_yellow.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 63059,
+      "sourceBox": [
+        733,
+        317,
+        105,
+        131
+      ],
+      "discWidthPx": 98
+    },
+    {
+      "design": "GOLDBAR",
+      "skinId": "goldbar",
+      "color": "blue",
+      "filename": "goldbar_blue.png",
+      "path": "/assets/tokens/goldbar/goldbar_blue.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 63544,
+      "sourceBox": [
+        960,
+        317,
+        105,
+        131
+      ],
+      "discWidthPx": 98
+    },
+    {
+      "design": "SCAREKRO",
+      "skinId": "scarekro",
+      "color": "red",
+      "filename": "scarekro_red.png",
+      "path": "/assets/tokens/scarekro/scarekro_red.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 69460,
+      "sourceBox": [
+        277,
+        462,
+        109,
+        129
+      ],
+      "discWidthPx": 101
+    },
+    {
+      "design": "SCAREKRO",
+      "skinId": "scarekro",
+      "color": "green",
+      "filename": "scarekro_green.png",
+      "path": "/assets/tokens/scarekro/scarekro_green.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 70098,
+      "sourceBox": [
+        504,
+        462,
+        109,
+        129
+      ],
+      "discWidthPx": 101
+    },
+    {
+      "design": "SCAREKRO",
+      "skinId": "scarekro",
+      "color": "yellow",
+      "filename": "scarekro_yellow.png",
+      "path": "/assets/tokens/scarekro/scarekro_yellow.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 69323,
+      "sourceBox": [
+        732,
+        461,
+        108,
+        130
+      ],
+      "discWidthPx": 100
+    },
+    {
+      "design": "SCAREKRO",
+      "skinId": "scarekro",
+      "color": "blue",
+      "filename": "scarekro_blue.png",
+      "path": "/assets/tokens/scarekro/scarekro_blue.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 71580,
+      "sourceBox": [
+        958,
+        461,
+        110,
+        130
+      ],
+      "discWidthPx": 100
+    },
+    {
+      "design": "XMASTRAIN",
+      "skinId": "xmastrain",
+      "color": "red",
+      "filename": "xmastrain_red.png",
+      "path": "/assets/tokens/xmastrain/xmastrain_red.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 71029,
+      "sourceBox": [
+        278,
+        600,
+        105,
+        144
+      ],
+      "discWidthPx": 100
+    },
+    {
+      "design": "XMASTRAIN",
+      "skinId": "xmastrain",
+      "color": "green",
+      "filename": "xmastrain_green.png",
+      "path": "/assets/tokens/xmastrain/xmastrain_green.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 70836,
+      "sourceBox": [
+        505,
+        600,
+        106,
+        144
+      ],
+      "discWidthPx": 100
+    },
+    {
+      "design": "XMASTRAIN",
+      "skinId": "xmastrain",
+      "color": "yellow",
+      "filename": "xmastrain_yellow.png",
+      "path": "/assets/tokens/xmastrain/xmastrain_yellow.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 72105,
+      "sourceBox": [
+        733,
+        600,
+        105,
+        144
+      ],
+      "discWidthPx": 100
+    },
+    {
+      "design": "XMASTRAIN",
+      "skinId": "xmastrain",
+      "color": "blue",
+      "filename": "xmastrain_blue.png",
+      "path": "/assets/tokens/xmastrain/xmastrain_blue.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 70918,
+      "sourceBox": [
+        960,
+        600,
+        106,
+        144
+      ],
+      "discWidthPx": 100
+    }
+  ]
+}

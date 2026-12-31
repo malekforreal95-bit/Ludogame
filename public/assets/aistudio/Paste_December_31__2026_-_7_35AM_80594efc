@@ -1,0 +1,952 @@
+LUDO ENGINE — COMPLETE MASTER IMPLEMENTATION
+
+CLASSIC MODE + ARROW MODE + DICE SYSTEM + TOKEN EXTRACTION & TOTAL REPLACEMENT
+
+MASTER OBJECTIVE
+
+Upgrade the existing LUDO ENGINE into a professional Ludo STAR-style game with two independent gameplay modes:
+
+1. CLASSIC MODE.
+2. ARROW MODE.
+
+Also implement the complete dice and movement rules, arrow mechanics, capture processing, winning animations, and complete replacement of all existing token designs using the original images I will upload.
+
+The uploaded Ludo STAR Arrow Mode screenshot must be used as the visual reference for the Arrow board and its arrow locations.
+
+The token images I upload must be used as the only source for the new token artwork.
+
+Do not redesign the entire application.
+
+Do not modify unrelated features.
+
+Inspect the existing project architecture before making changes.
+
+---
+
+PART A — TWO INDEPENDENT GAME MODES
+
+1. CLASSIC MODE
+
+Implement Ludo STAR Classic gameplay.
+
+The Classic mode must preserve its own board configuration, movement paths, safe squares, dice rules, capture rules, and home-entry rules.
+
+Do not apply Arrow-specific mechanics to Classic mode.
+
+2. ARROW MODE
+
+Implement a separate Arrow gameplay mode.
+
+Arrow mode is not simply a visual board skin.
+
+It must have its own:
+
+- Board configuration.
+- Arrow coordinates.
+- Arrow activation rules.
+- Arrow movement paths.
+- Arrow rewards.
+- Home-entry arrow restrictions.
+- Movement validation.
+- Capture processing.
+
+Both modes may share the same underlying Game Engine architecture, but their rules must remain separate.
+
+Create separate configurations:
+
+"CLASSIC_RULES"
+
+"ARROW_RULES"
+
+Never allow one mode to accidentally inherit special mechanics from the other.
+
+---
+
+PART B — CLASSIC MODE GAMEPLAY RULES
+
+3. GAME ENGINE AS THE SINGLE SOURCE OF TRUTH
+
+The Game Engine must exclusively control:
+
+- Dice results.
+- Legal movement.
+- Token selection validation.
+- Six handling.
+- Consecutive-six tracking.
+- Extra-roll rewards.
+- Capture processing.
+- Home-entry validation.
+- Turn completion.
+- Winner determination.
+
+The UI and animations must never independently calculate game results.
+
+Do not create duplicate game logic in UI components.
+
+Inspect and fix the existing Engine rather than creating competing systems.
+
+4. NORMAL DICE ROLL
+
+Implement the following sequence:
+
+1. The active player rolls the dice.
+2. The dice animation starts.
+3. The Engine generates and locks the result.
+4. The dice settles on the exact Engine result.
+5. The Engine calculates all legal token movements.
+6. The player selects a legal token directly on the board.
+7. The selected token moves the exact number of squares.
+8. The Engine processes the resulting board state.
+9. The Engine determines whether an additional roll is earned or the turn ends.
+
+Never allow a token to move before the result is confirmed.
+
+5. SIX RULE
+
+A six allows the player to:
+
+- Move a token six squares.
+- Release a token from its nest onto its starting square when legal.
+- Receive an additional dice roll after the movement is completed.
+
+The player can select any legally movable token for the additional roll.
+
+The Engine must finish the six movement before granting the next roll.
+
+If no legal move exists, process the situation according to the applicable Classic rules.
+
+6. THREE CONSECUTIVE SIXES
+
+Implement the three-consecutive-six rule.
+
+First six:
+
+- Complete a legal movement.
+- Grant an additional roll.
+
+Second six:
+
+- Complete a legal movement.
+- Grant another additional roll.
+
+Third consecutive six:
+
+- Cancel the third six immediately.
+- Do not allow movement using the third six.
+- Do not grant another roll.
+- End the player's turn.
+- Transfer control to the next player.
+
+The first two completed movements remain valid.
+
+Do not undo previous movements.
+
+Reset the consecutive-six counter when the sequence is broken or the turn ends.
+
+7. CAPTURE AND EXTRA ROLL
+
+When a player's token legally lands on an opponent's vulnerable token:
+
+1. Complete the attacker's movement.
+2. Play a short visual collision effect.
+3. Return the captured opponent token to its own nest.
+4. Update the logical board state.
+5. Grant the capturing player an additional roll.
+6. Keep the same player active.
+
+Protected tokens on safety squares cannot be captured.
+
+Do not show intrusive popup messages such as:
+
+- YOU CAPTURED.
+- KILL.
+- CAPTURED.
+
+Use only a subtle visual impact effect.
+
+8. HOME ENTRY
+
+A token must enter its final home position using the exact required number.
+
+If the dice result exceeds the required number:
+
+- Reject the movement.
+- Do not move the token beyond home.
+- Allow another legal token to be selected if available.
+
+When a token reaches its final home position:
+
+- Complete the movement.
+- Mark the token as home.
+- Grant the applicable additional roll.
+- Keep the player active unless the game has been won.
+
+When all four tokens reach home, declare the player the winner.
+
+9. SAFE SQUARES AND SAME-COLOR TOKENS
+
+Preserve the existing board's safety-square coordinates.
+
+Implement the applicable Classic rules:
+
+- Tokens on protected squares cannot be captured.
+- Two tokens of the same color may occupy the same square.
+- They remain separate logical tokens.
+- Do not turn them into one combined token.
+- Apply the correct capture restrictions.
+
+Do not modify board geometry, movement directions, arrows, paths, or player orientation.
+
+---
+
+PART C — ARROW MODE: BOARD AND ARROW RULES
+
+10. AUTHORITATIVE ARROW BOARD REFERENCE
+
+Use the user-uploaded Ludo STAR Arrow Mode screenshot as the primary visual reference.
+
+Reproduce the board geometry and visible markings accurately.
+
+The screenshot contains:
+
+- Four player areas: Green, Yellow, Blue, and Red.
+- Four colored home paths.
+- Four large curved main arrows.
+- Additional small directional arrows near the central board.
+- Star-marked squares.
+- Special marked squares.
+- A central four-color home area.
+
+Preserve the original board layout, arrow positions, directions, and colors.
+
+Do not replace the arrows with generic decorative graphics.
+
+Do not arbitrarily change their coordinates.
+
+11. FOUR MAIN ARROWS — SHARED BY ALL COLORS
+
+The four main arrows are shared arrows.
+
+Every player's token, regardless of its color, can use any of these four arrows when the applicable activation and movement conditions are met.
+
+Rules:
+
+- Red tokens can use all four main arrows.
+- Blue tokens can use all four main arrows.
+- Yellow tokens can use all four main arrows.
+- Green tokens can use all four main arrows.
+
+Do not restrict a main arrow to the player whose color is closest to it.
+
+Every successful use of a main arrow grants the controlling player one additional dice roll.
+
+The additional roll is granted only after the arrow movement has been completed successfully.
+
+12. FOUR COLOR-SPECIFIC HOME-ENTRY ARROWS
+
+The arrows leading into the final home paths are color-specific.
+
+Each player can use only the home-entry arrow belonging to their own color.
+
+Rules:
+
+- Red tokens can use the Red home-entry arrow to enter the Red final path.
+- Blue tokens can use the Blue home-entry arrow to enter the Blue final path.
+- Yellow tokens can use the Yellow home-entry arrow to enter the Yellow final path.
+- Green tokens can use the Green home-entry arrow to enter the Green final path.
+
+A token cannot use another color's home-entry arrow to enter an opponent's final path.
+
+Every successful use of the player's own home-entry arrow grants one additional dice roll.
+
+Never allow a token to enter the wrong color's final home path.
+
+13. ARROW ACTIVATION AND MOVEMENT
+
+The Game Engine must control every arrow interaction.
+
+When a token reaches a valid arrow activation point:
+
+1. Detect the arrow using logical board coordinates.
+2. Verify that the token is permitted to use it.
+3. Calculate the correct arrow movement.
+4. Move the token along the arrow's actual path.
+5. Update the token's logical position.
+6. Process the final landing square.
+7. Process any capture or other applicable board effect.
+8. Award the arrow's additional dice roll exactly once.
+
+Do not let the UI independently decide whether an arrow activates.
+
+Do not visually teleport the token.
+
+The token must visibly follow the arrow movement.
+
+The movement path must match the actual Arrow board reference and verified game behavior.
+
+Do not invent unknown arrow destinations or additional mechanics.
+
+If a specific arrow's exact activation coordinate or destination cannot be determined from the reference, identify the missing detail instead of guessing.
+
+14. ARROW EXTRA-ROLL SYSTEM
+
+Any token that successfully uses an arrow grants its player one additional dice roll.
+
+This applies to:
+
+- The four shared main arrows.
+- The player's own color-specific home-entry arrow.
+
+The extra roll must be awarded exactly once per successful arrow use.
+
+Do not award an extra roll merely because a token passes near an arrow without activating it.
+
+Do not duplicate rewards when multiplayer clients process the same movement.
+
+Complete the arrow movement and all resulting board processing before allowing another roll.
+
+Integrate arrow rewards with the existing extra-roll system without accidentally duplicating rewards from:
+
+- Rolling a six.
+- Capturing an opponent.
+- Entering final home.
+- Using an arrow.
+
+Keep each reward source identifiable in the Engine.
+
+If multiple valid reward conditions occur during one completed action, process each according to the verified mode rules without losing or duplicating rewards.
+
+15. ARROW CAPTURE PROCESSING
+
+After arrow movement, check the final landing position.
+
+If an opponent's vulnerable token is captured:
+
+- Complete the arrow movement.
+- Process the capture.
+- Return the captured token to its own nest.
+- Apply the capture reward according to the active mode's rules.
+- Preserve any separately earned arrow reward.
+- Prevent duplicate reward processing.
+
+If a token lands on a protected square, preserve its protection.
+
+Do not allow arrow movement to bypass valid safety restrictions.
+
+16. ARROW MODE TESTS
+
+Test Arrow mode independently:
+
+- Normal movement without encountering an arrow.
+- Movement that activates each main arrow.
+- Movement using a main arrow by every player color.
+- Correct color-specific home-entry arrow.
+- Rejection of another color's home-entry arrow.
+- Additional roll after successful arrow use.
+- No reward when an arrow is not activated.
+- Capture after arrow movement.
+- Arrow movement near protected squares.
+- Arrow movement near final home.
+- Correct token positions after arrow movement.
+- Multiplayer synchronization.
+- Duplicate-action prevention.
+
+Do not mark Arrow mode complete until the actual arrow paths and movement behavior have been verified.
+
+---
+
+PART D — DICE UI AND ANIMATION
+
+17. REMOVE THE NUMBER-SELECTION INTERFACE
+
+Remove the current strip of numbers displayed below or beside the dice.
+
+Do not display:
+
+- Accumulated dice results.
+- Number-selection buttons.
+- A list of previous rolls.
+- Pending-number selection panels.
+- Any separate interface asking the player to choose a previous dice result.
+
+Every dice roll is resolved individually.
+
+The player sees the current result on the dice itself and selects the token directly on the board.
+
+18. DIRECT TOKEN SELECTION
+
+After a confirmed dice result:
+
+- Highlight only legally movable tokens.
+- Allow direct selection by tapping the actual token.
+- Execute the exact legal movement.
+- Remove selection highlights after movement.
+- Prevent selection of illegal tokens.
+
+If only one token can move, allow straightforward selection without unnecessary additional screens.
+
+If no token can move, resolve the turn according to the applicable rules.
+
+19. REALISTIC 3D DICE
+
+Preserve the existing dice design and improve the animation where necessary.
+
+The animation must include:
+
+- Natural acceleration.
+- Realistic multi-axis rotation.
+- Smooth rolling.
+- Natural deceleration.
+- Small final bounce.
+- Stable final resting position.
+
+The top face must always display the result generated by the Game Engine.
+
+The Engine must generate and lock the result before the animation begins.
+
+Never generate dice results inside the visual component.
+
+Never let the animation modify the actual result.
+
+Prevent another roll while the current roll or token movement is still being processed.
+
+Preserve the existing Dice Skin Registry independently from the Token Skin Registry.
+
+20. TURN INDICATOR
+
+- Highlight the active player's profile subtly.
+- Display the active player's dice.
+- Disable inactive players' dice.
+- Prevent actions from inactive players.
+- Synchronize turn ownership across multiplayer clients.
+
+Keep the existing professional, clean, mobile-first design.
+
+Do not add unnecessary counters, large banners, or decorative cards.
+
+---
+
+PART E — TOKEN CAPTURE AND WINNING ANIMATIONS
+
+21. SUBTLE TOKEN CAPTURE ANIMATION
+
+Create a polished and restrained capture animation.
+
+When a token is captured:
+
+1. The attacking token reaches the landing square.
+2. A short, subtle impact animation plays.
+3. The captured token briefly reacts.
+4. The captured token smoothly returns to its own home area.
+5. The attacking token settles into its correct position.
+
+Visual requirements:
+
+- Small impact pulse.
+- Brief controlled movement.
+- Subtle glow if necessary.
+- Smooth return animation.
+- No violent effects.
+- No large explosions.
+- No excessive particles.
+- No screen shaking.
+- No full-screen effects.
+- No intrusive popup messages.
+
+The animation must be quick, elegant, and consistent with the premium Ludo STAR visual style.
+
+Never delay or corrupt the actual Game Engine state because of the visual animation.
+
+22. WINNING TOKEN ANIMATION
+
+When a player's token successfully enters its final home position, play a special winning-token animation.
+
+The animation must include:
+
+- Smooth final arrival.
+- A small celebratory bounce.
+- Refined golden or player-color glow.
+- Small sparkling stars appearing around the winning token.
+- Stars gently spreading outward.
+- Stars fading naturally.
+- Brief elegant highlight around the token.
+
+The stars must appear around the token that has just reached home.
+
+Do not cover the board or other tokens.
+
+Do not use oversized fireworks or aggressive visual effects.
+
+Each token must receive this animation only once when it reaches its final home position.
+
+23. COMPLETE GAME VICTORY ANIMATION
+
+When all four tokens of one player reach their final home positions:
+
+- Trigger the actual game-winner state.
+- Play a distinct but elegant victory animation.
+- Highlight the winning player's tokens.
+- Display refined celebratory stars around the winning tokens.
+- Use subtle golden glow and controlled sparkles.
+- Keep the board visible.
+- Avoid excessive screen effects.
+
+Do not trigger the full victory animation when only one token reaches home.
+
+The complete victory animation must happen only after the Engine confirms that all four tokens have reached home.
+
+---
+
+PART F — USER-SUPPLIED TOKEN IMAGES
+
+24. MY UPLOADED IMAGES ARE THE ONLY VISUAL SOURCE
+
+I will upload original token reference images.
+
+Use the images I provide as the authoritative source for the new token designs.
+
+Do not generate alternative artwork.
+
+Do not use generic replacement tokens.
+
+Do not use the existing old token designs as substitutes.
+
+Do not reinterpret my artwork.
+
+Inspect every uploaded image carefully before processing.
+
+Identify all individual tokens and their correct color variants.
+
+If I upload a sheet containing multiple tokens, extract each token individually.
+
+25. EXTREMELY PRECISE EXTRACTION AND CROPPING
+
+For every individual token:
+
+1. Identify its complete visible silhouette.
+2. Determine its precise outer boundaries.
+3. Separate it from the background accurately.
+4. Preserve its entire circular base.
+5. Preserve all decorative elements.
+6. Preserve fine details and original proportions.
+7. Remove only the unwanted background.
+8. Export each token as a separate transparent PNG.
+
+Cropping must be extremely accurate.
+
+Do not use rough rectangular crops.
+
+Do not cut off:
+
+- Token tops.
+- Circular bases.
+- Decorative details.
+- Outer edges.
+- Important shadows or visual elements belonging to the design.
+
+Do not leave:
+
+- Background fragments.
+- White rectangles.
+- Unwanted borders.
+- White halos.
+- Jagged extraction edges.
+- Background-colored pixels around the silhouette.
+
+Do not stretch, distort, or change proportions.
+
+Maintain the original aspect ratio.
+
+If an image contains multiple tokens, separate them into individual assets without mixing their details.
+
+26. IMAGE QUALITY
+
+For every extracted token:
+
+- Preserve the highest available source resolution.
+- Use PNG with genuine alpha transparency.
+- Preserve original colors.
+- Preserve highlights, shadows, and material appearance.
+- Keep the complete token inside the image boundaries.
+- Center the visible token consistently.
+- Maintain consistent canvas dimensions across variants.
+- Avoid unnecessary compression.
+- Avoid quality degradation.
+
+Do not invent missing details or claim that screenshot-based assets contain details that are not visible in their source.
+
+If a token is partially hidden, cropped, or ambiguous, report the issue rather than fabricating its appearance.
+
+27. CORRECT DESIGN AND COLOR MAPPING
+
+Each extracted asset must be assigned to the correct design and player color.
+
+Never mix different designs.
+
+Never assign a red variant to a blue player or any other incorrect color.
+
+Preserve the existing player color assignment system.
+
+The token's appearance must follow its player's logical color.
+
+If the uploaded images contain six designs in four colors, the expected result is:
+
+6 designs × 4 colors = 24 individual assets.
+
+Do not assume this number if the actual uploaded images contain a different number.
+
+Inspect the files and report the exact number found.
+
+28. COMPLETE REPLACEMENT OF ALL OLD TOKENS
+
+This is a TOTAL REPLACEMENT.
+
+Not an additional skin pack.
+
+Not a temporary preview.
+
+Not an optional collection alongside the old tokens.
+
+After successful extraction and validation:
+
+1. Identify all old token asset files.
+2. Identify every old token registration.
+3. Identify every rendering reference to old tokens.
+4. Replace every active old token reference with the new supplied assets.
+5. Remove obsolete old token registrations.
+6. Remove obsolete old token assets where safe.
+7. Remove stale references.
+8. Ensure that no old token appears anywhere in the active game.
+
+The new supplied images must become the actual tokens used during gameplay.
+
+Do not leave some old tokens in the board.
+
+Do not leave old tokens in previews or selection screens.
+
+Do not retain old skins as selectable options.
+
+Do not leave hidden old skin fallbacks.
+
+Never delete working old assets before the new assets have been extracted, integrated, and verified successfully.
+
+The final result must contain only the new active token collection.
+
+29. TOKEN SKIN REGISTRY
+
+Use a scalable Token Skin Registry.
+
+Each design must have:
+
+- Unique ID.
+- Display name.
+- Correct color variants.
+- Correct extracted image references.
+- Preview asset.
+- Consistent scale.
+- Correct visual anchor.
+- Fallback handling that does not silently display an old token.
+
+If the supplied collection contains the following designs, use these IDs:
+
+- "clover"
+- "goldbar"
+- "xmastrain"
+- "agaric"
+- "alarm"
+- "scarekro"
+
+The system must support adding future token skins without changing the Game Engine.
+
+Keep token visuals separate from movement logic and player identity.
+
+30. TOKEN POSITIONING AND TRANSPARENCY
+
+Every extracted token must have a consistent visual anchor point.
+
+Transparent padding must not shift the visible center.
+
+Preserve:
+
+- Home-circle positioning.
+- Board-square positioning.
+- Safe-square positioning.
+- Final-path positioning.
+- Final-home positioning.
+
+If multiple tokens share a square, arrange them consistently without clipping or incorrect overlap.
+
+All designs must use consistent visual scale and positioning.
+
+The token image must never alter its logical board coordinates or hitbox.
+
+31. 3D RENDERING COMPATIBILITY
+
+Inspect the existing rendering architecture first.
+
+If the game currently uses actual 3D token models:
+
+- Reconstruct the supplied designs as accurately as possible.
+- Preserve their shape, materials, proportions, and details.
+- Use the extracted PNGs as authoritative visual references.
+- Do not pretend that flat PNG images are genuine 3D models.
+
+If the current implementation uses image-based tokens, integrate the extracted PNGs directly while preserving their appearance.
+
+Do not add unnecessary rendering libraries.
+
+Do not create multiple rendering systems.
+
+Preserve mobile performance.
+
+---
+
+PART G — GAME STATE AND MULTIPLAYER SYNCHRONIZATION
+
+32. DETERMINISTIC STATE MACHINE
+
+Use a clear and validated state machine.
+
+Suggested states:
+
+- "WAITING_FOR_TURN"
+- "DICE_READY"
+- "DICE_ROLLING"
+- "DICE_RESULT"
+- "WAITING_FOR_TOKEN_SELECTION"
+- "TOKEN_MOVING"
+- "PROCESSING_ARROW"
+- "PROCESSING_CAPTURE"
+- "PROCESSING_HOME"
+- "EXTRA_ROLL"
+- "TURN_COMPLETE"
+- "GAME_OVER"
+
+Prevent:
+
+- Double rolls.
+- Double movements.
+- Duplicate captures.
+- Duplicate rewards.
+- Invalid token selection.
+- Skipping the three-six penalty.
+- Incorrect arrow activation.
+- Wrong-color home entry.
+- Actions during another player's turn.
+- Incorrect turn transitions.
+
+All state transitions must be validated by the Game Engine.
+
+33. MULTIPLAYER SYNCHRONIZATION
+
+Preserve the existing multiplayer architecture.
+
+Synchronize:
+
+- Dice results.
+- Token positions.
+- Movement completion.
+- Arrow activation.
+- Arrow movement.
+- Arrow rewards.
+- Captures.
+- Home entry.
+- Extra rolls.
+- Consecutive-six count.
+- Active player.
+- Turn transitions.
+- Winner state.
+
+Prevent two clients from independently processing the same action.
+
+Use unique action IDs or the existing equivalent mechanism to prevent duplicate processing.
+
+Do not change Firebase Authentication, Firestore rules, RTDB rules, or unrelated database systems unless absolutely necessary and explicitly justified.
+
+---
+
+PART H — REQUIRED VALIDATION AND TESTING
+
+34. CLASSIC GAMEPLAY TESTS
+
+Run actual automated tests for:
+
+1. Normal dice roll and exact token movement.
+2. Six movement followed by an extra roll.
+3. Six followed by a normal number.
+4. Two consecutive sixes.
+5. Three consecutive sixes and cancellation of the third.
+6. Capture and extra-roll reward.
+7. Capture followed by a six.
+8. Repeated bonus rolls after capture.
+9. Exact home entry.
+10. Invalid home entry.
+11. Safe-square protection.
+12. Same-color tokens occupying one square.
+13. Direct token selection without number-selection buttons.
+14. Dice animation matching the Engine result.
+15. Multiplayer synchronization.
+16. Duplicate-action prevention.
+
+35. ARROW MODE TESTS
+
+Run actual tests for:
+
+1. All four main arrows.
+2. All four player colors using shared arrows.
+3. Each color's own home-entry arrow.
+4. Rejection of wrong-color home-entry arrows.
+5. Additional roll after successful main-arrow use.
+6. Additional roll after successful home-entry-arrow use.
+7. No reward for passing near an arrow without activating it.
+8. Capture following arrow movement.
+9. Arrow movement near protected squares.
+10. Arrow movement near the final home path.
+11. Correct token position after arrow movement.
+12. No duplicate arrow reward.
+13. No duplicate capture reward.
+14. Multiplayer synchronization of arrow movement.
+15. Correct visual animation for arrow movement.
+
+36. ASSET TESTS
+
+Verify every supplied image:
+
+1. Every image has been inspected.
+2. Every token has been extracted.
+3. Every token has a clean transparent background.
+4. No token is cropped incorrectly.
+5. No decorative details are missing.
+6. No unwanted background pixels remain.
+7. The correct design is assigned.
+8. The correct color is assigned.
+9. All files load successfully.
+10. Every token renders correctly on the board.
+11. Every token uses the correct anchor point.
+12. No old token appears in active gameplay.
+13. No old token remains in active previews or selection interfaces.
+
+Test on mobile screen sizes.
+
+Check for missing assets and rendering errors.
+
+---
+
+PART I — STRICT PROJECT PROTECTION
+
+Before editing:
+
+- Inspect the project structure.
+- Identify the exact files responsible for token assets and rendering.
+- Identify the existing dice and gameplay systems.
+- Identify the current multiplayer architecture.
+- Identify all old token references.
+- Identify the board coordinates and movement paths.
+- Identify the current implementation of Classic and Arrow modes, if present.
+
+Modify only the files necessary for:
+
+- Token image extraction and integration.
+- Token asset registration.
+- Token rendering.
+- Obsolete token removal.
+- Dice and gameplay rule corrections.
+- Arrow mode implementation.
+- Arrow configuration.
+- Capture and victory animations.
+- Related tests.
+
+Do not modify unrelated:
+
+- Board design.
+- Board geometry.
+- Player color assignment.
+- Mirror system.
+- Wallet.
+- Authentication.
+- Chat.
+- Other games.
+- Unrelated UI.
+- Existing hosting configuration.
+
+Do not rewrite the entire application.
+
+Do not introduce unnecessary dependencies.
+
+Do not remove unrelated features.
+
+Do not change existing board coordinates or movement directions unless a verified Arrow Mode implementation requires its own separate configuration.
+
+Preserve the current mobile-first interface and performance.
+
+---
+
+PART J — FINAL ACCEPTANCE CRITERIA
+
+The task is complete only when:
+
+1. Classic Mode works with its correct gameplay rules.
+2. Arrow Mode is a separate functional gameplay mode.
+3. All four main arrows can be used by every player color.
+4. Every color can use its own home-entry arrow.
+5. Every successful arrow use grants one additional dice roll.
+6. Wrong-color home-entry arrows are rejected.
+7. Arrow movement is calculated by the Game Engine.
+8. Capture animation is subtle and elegant.
+9. Winning-token animation shows stars around the token.
+10. Full victory animation happens only after all four tokens reach home.
+11. Dice animation matches the actual Engine result.
+12. Players select tokens directly on the board.
+13. No unwanted number-selection strip appears.
+14. All supplied token images have been inspected and extracted.
+15. All new token assets have been integrated.
+16. Every old active token has been replaced.
+17. No old token appears in the active game.
+18. Token positioning and logical coordinates remain correct.
+19. Multiplayer remains synchronized.
+20. Actual tests have been executed.
+
+FINAL IMPLEMENTATION REPORT
+
+Provide a precise report containing:
+
+- Number of source images received.
+- Number of individual token assets extracted.
+- Names of all extracted designs.
+- Names of all generated asset files.
+- Exact old assets and registrations removed.
+- Exact files modified.
+- Classic gameplay rules implemented.
+- Arrow mechanics implemented.
+- Arrow reward logic implemented.
+- Capture animation implementation.
+- Winning animation implementation.
+- Tests actually executed.
+- Passed tests.
+- Failed tests.
+- Remaining issues.
+- Deployment status.
+
+Never claim an image was extracted, an old asset was deleted, a test passed, or a feature was implemented unless that action was actually completed and verified.
+
+If any supplied image is unclear or an extraction cannot be completed accurately, report the exact problem instead of silently producing an incorrect token.
+
+FINAL PRIORITY
+
+Preserve my supplied artwork exactly.
+
+Extract every token with maximum precision.
+
+Completely replace the old token collection.
+
+Implement Classic and Arrow as two independent gameplay modes.
+
+Make all four main arrows usable by every color.
+
+Make home-entry arrows exclusive to their corresponding colors.
+
+Grant exactly one additional roll for every successful arrow use.
+
+Create subtle capture animations and beautiful winning-token animations with small stars around the winning token.
+
+Keep the existing architecture, board geometry, multiplayer system, and unrelated application features stable.

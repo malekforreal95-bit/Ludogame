@@ -1,0 +1,6 @@
+{
+  "name": "LUDO ENGINE",
+  "description": "Precision 2D Ludo board game engine with Mirror Perspective, 3D dice and token animations, strategic AI bots, and real-time private multiplayer rooms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
